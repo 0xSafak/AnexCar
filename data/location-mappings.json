@@ -1,0 +1,51 @@
+[
+  {
+    "turevwebId": "101",
+    "iataCode": "AYT",
+    "displayName": "Antalya Airport",
+    "city": "Antalya",
+    "country": "TR"
+  },
+  {
+    "turevwebId": "102",
+    "iataCode": "IST",
+    "displayName": "Istanbul Airport",
+    "city": "Istanbul",
+    "country": "TR"
+  },
+  {
+    "turevwebId": "103",
+    "iataCode": "SAW",
+    "displayName": "Istanbul Sabiha Gökçen Airport",
+    "city": "Istanbul",
+    "country": "TR"
+  },
+  {
+    "turevwebId": "104",
+    "iataCode": "ESB",
+    "displayName": "Ankara Esenboğa Airport",
+    "city": "Ankara",
+    "country": "TR"
+  },
+  {
+    "turevwebId": "105",
+    "iataCode": "ADB",
+    "displayName": "İzmir Adnan Menderes Airport",
+    "city": "İzmir",
+    "country": "TR"
+  },
+  {
+    "turevwebId": "106",
+    "iataCode": "BJV",
+    "displayName": "Bodrum Milas Airport",
+    "city": "Bodrum",
+    "country": "TR"
+  },
+  {
+    "turevwebId": "107",
+    "iataCode": "DLM",
+    "displayName": "Dalaman Airport",
+    "city": "Dalaman",
+    "country": "TR"
+  }
+]
