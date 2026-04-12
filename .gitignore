@@ -41,3 +41,6 @@ yarn-error.log*
 # Misc
 .vercel
 .turbo
+
+# Figma export reference (Vite/React-Router app — not part of Next.js build)
+design_figma/

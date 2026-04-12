@@ -1,29 +1,52 @@
 # Design System — Anex Car
-> Derived from Figma file `XGSsT8D9sbCaQM6ygTBy4Y` (thumbnail analysis) + project brief.
+> Source of truth: Figma export `GYdiv5GFd2w1cGWwSYZwZ3` (manual code export).
 > Visual reference: TourerTravel.com (aesthetic) × Europcar.com (UX structure).
 
 ---
 
 ## 1. Color Tokens
 
-### Palette
+### Palette (actual Figma values)
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `anex-white` | `#FFFFFF` | Page background, card surface |
-| `anex-offwhite` | `#F9F8F6` | Section background (alternating), inputs |
-| `anex-cream` | `#F2EFE9` | Subtle dividers, skeleton loaders |
-| `anex-gold` | `#C8A97E` | Primary accent — CTA highlights, badges, active states |
-| `anex-gold-light` | `#E4D4B8` | Hover tint on gold elements |
-| `anex-gold-dark` | `#A8895E` | Pressed state, gold borders |
-| `anex-charcoal` | `#1A1A1A` | Primary text, filled buttons, nav logo |
-| `anex-muted` | `#6B6B6B` | Secondary text, placeholders, captions |
-| `anex-subtle` | `#9E9E9E` | Disabled text, ghost icons |
-| `anex-border` | `#E5E2DC` | All borders, input underlines, dividers |
-| `anex-border-strong` | `#CCCAC5` | Focused borders, active tabs |
-| `anex-overlay` | `rgba(26,26,26,0.48)` | Modal backdrop, image overlays |
-| `anex-error` | `#C0392B` | Form validation errors |
-| `anex-success` | `#2E7D32` | Booking confirmation, success states |
+| `anex-white` | `#FFFFFF` | Card surface, nav background, inputs |
+| `anex-bg` | `#F9FAFB` | Page background, section alternating |
+| `anex-green` | `#2B4C3F` | Primary accent — CTA highlights, active states, confirmed status |
+| `anex-green-2` | `#4B6B5E` | Secondary green |
+| `anex-green-3` | `#6B8A7D` | Tertiary green |
+| `anex-green-light` | `#8BA99C` | Footer logo, muted green accents |
+| `anex-green-pale` | `#ABC8BB` | Lightest green tint |
+| `anex-charcoal` | `#1A1A1A` | Primary text, filled buttons, nav logo, footer bg |
+| `anex-muted` | `#6B7280` | Secondary text, placeholders, captions |
+| `anex-border` | `#E5E7EB` | All borders, input borders, dividers |
+| `anex-input-bg` | `#FFFFFF` | Input field backgrounds |
+| `anex-switch` | `#D1D5DB` | Toggle/switch off-state |
+| `anex-overlay` | `rgba(0,0,0,0.48)` | Modal backdrop |
+| `anex-error` | `#DC2626` | Form validation errors, cancelled status |
+| `anex-warning` | `#D97706` | Pending status |
+
+### CSS Custom Properties (`theme.css` / `globals.css`)
+
+```css
+:root {
+  --background: #F9FAFB;
+  --foreground: #1A1A1A;
+  --card: #FFFFFF;
+  --card-foreground: #1A1A1A;
+  --primary: #1A1A1A;
+  --primary-foreground: #FFFFFF;
+  --accent: #2B4C3F;
+  --accent-foreground: #FFFFFF;
+  --muted: #F9FAFB;
+  --muted-foreground: #6B7280;
+  --border: #E5E7EB;
+  --input-background: #FFFFFF;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --radius: 0.5rem;
+}
+```
 
 ### Tailwind config extension
 
@@ -32,19 +55,17 @@
 colors: {
   anex: {
     white:        '#FFFFFF',
-    offwhite:     '#F9F8F6',
-    cream:        '#F2EFE9',
-    gold:         '#C8A97E',
-    'gold-light': '#E4D4B8',
-    'gold-dark':  '#A8895E',
+    bg:           '#F9FAFB',
+    green:        '#2B4C3F',
+    'green-2':    '#4B6B5E',
+    'green-3':    '#6B8A7D',
+    'green-light':'#8BA99C',
+    'green-pale': '#ABC8BB',
     charcoal:     '#1A1A1A',
-    muted:        '#6B6B6B',
-    subtle:       '#9E9E9E',
-    border:       '#E5E2DC',
-    'border-strong': '#CCCAC5',
-    overlay:      'rgba(26,26,26,0.48)',
-    error:        '#C0392B',
-    success:      '#2E7D32',
+    muted:        '#6B7280',
+    border:       '#E5E7EB',
+    error:        '#DC2626',
+    warning:      '#D97706',
   }
 }
 ```
@@ -58,68 +79,57 @@ colors: {
 ```ts
 // tailwind.config.ts
 fontFamily: {
-  sans: ['Outfit', 'Inter', 'sans-serif'],
+  sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
 }
 ```
 
 Import in `app/layout.tsx`:
 ```ts
-import { Outfit } from 'next/font/google';
-const outfit = Outfit({ subsets: ['latin'], weight: ['300','400','500','600'] });
+import { Inter } from 'next/font/google';
+const inter = Inter({ subsets: ['latin'], weight: ['300', '400', '500'] });
 ```
 
-### Type scale
+### Font weights (semantic)
 
-| Role | Class | Size | Weight | Line height | Letter spacing |
-|------|-------|------|--------|-------------|----------------|
-| Display | `text-display` | 56px / 3.5rem | 300 | 1.1 | −0.02em |
-| H1 | `text-h1` | 40px / 2.5rem | 300 | 1.15 | −0.01em |
-| H2 | `text-h2` | 32px / 2rem | 300 | 1.2 | 0 |
-| H3 | `text-h3` | 24px / 1.5rem | 400 | 1.3 | 0 |
-| H4 | `text-h4` | 18px / 1.125rem | 500 | 1.4 | 0 |
-| Body LG | `text-body-lg` | 17px / 1.0625rem | 400 | 1.6 | 0 |
-| Body | `text-body` | 15px / 0.9375rem | 400 | 1.6 | 0 |
-| Body SM | `text-body-sm` | 13px / 0.8125rem | 400 | 1.5 | 0 |
-| Label | `text-label` | 11px / 0.6875rem | 500 | 1 | 0.1em |
-| Caption | `text-caption` | 12px / 0.75rem | 400 | 1.4 | 0.02em |
+| Name | Weight | Usage |
+|------|--------|-------|
+| Light (normal) | 300 | Body text, nav links, headings, most UI |
+| Regular (medium) | 400 | Labels, buttons, focused elements |
+| Medium | 500 | Emphasized labels only |
 
-Labels and captions are always **uppercase**.
+> Rule: Default to weight 300. Use 400 only for buttons, labels, and important UI. Never use 600+ in the UI.
 
-### Tailwind `fontSize` extension
+### Letter spacing (signature rule)
 
-```ts
-fontSize: {
-  'display': ['3.5rem',   { lineHeight: '1.1',  letterSpacing: '-0.02em', fontWeight: '300' }],
-  'h1':      ['2.5rem',   { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '300' }],
-  'h2':      ['2rem',     { lineHeight: '1.2',  letterSpacing: '0',       fontWeight: '300' }],
-  'h3':      ['1.5rem',   { lineHeight: '1.3',  letterSpacing: '0',       fontWeight: '400' }],
-  'h4':      ['1.125rem', { lineHeight: '1.4',  letterSpacing: '0',       fontWeight: '500' }],
-  'body-lg': ['1.0625rem',{ lineHeight: '1.6',  letterSpacing: '0',       fontWeight: '400' }],
-  'body':    ['0.9375rem',{ lineHeight: '1.6',  letterSpacing: '0',       fontWeight: '400' }],
-  'body-sm': ['0.8125rem',{ lineHeight: '1.5',  letterSpacing: '0',       fontWeight: '400' }],
-  'label':   ['0.6875rem',{ lineHeight: '1',    letterSpacing: '0.1em',   fontWeight: '500' }],
-  'caption': ['0.75rem',  { lineHeight: '1.4',  letterSpacing: '0.02em',  fontWeight: '400' }],
-}
-```
+All text uses `letterSpacing: '-0.03em'` by default.
+Section label headers (DESTINATIONS, CONTACT) use `letterSpacing: '0.05em'` uppercase.
+
+### Type scale (pixel sizes used in Figma)
+
+| Role | Size | Weight | Letter Spacing |
+|------|------|--------|----------------|
+| Display / Hero H1 | 64px (lg) / 52px (md) / 42px (sm) / 32px | 300 | -0.03em |
+| Checkout H1 | 32px (md) / 28px (sm) | 300 | -0.03em |
+| H3 section | 22–26px | 300 | -0.03em |
+| Nav links | 14px | 300 | -0.03em |
+| Body | 15px | 300 | -0.03em |
+| Input labels | 13px | 400 | -0.03em |
+| Section labels (caps) | 12–13px | 400 | 0.05em |
+| Captions / metadata | 13–14px | 300 | -0.03em |
 
 ---
 
-## 3. Spacing
+## 3. Spacing & Layout
 
-Follows Tailwind defaults (4px base unit). Preferred step values:
-
-| Token | px | Tailwind |
-|-------|----|----------|
-| `space-1` | 4 | `p-1 / m-1` |
-| `space-2` | 8 | `p-2 / m-2` |
-| `space-3` | 12 | `p-3 / m-3` |
-| `space-4` | 16 | `p-4 / m-4` |
-| `space-6` | 24 | `p-6 / m-6` |
-| `space-8` | 32 | `p-8 / m-8` |
-| `space-12` | 48 | `p-12 / m-12` |
-| `space-16` | 64 | `p-16 / m-16` |
-| `space-24` | 96 | `p-24 / m-24` |
-| `space-32` | 128 | `p-32 / m-32` |
+| Token | Value |
+|-------|-------|
+| Max content width | `max-w-[1400px]` |
+| Page gutter — mobile | `px-4` (16px) |
+| Page gutter — tablet | `sm:px-6` (24px) |
+| Page gutter — desktop | `lg:px-12` (48px) |
+| Section padding Y | `py-10 md:py-14 lg:py-16` |
+| Hero min-height | `min-h-[600px] md:min-h-[650px] lg:h-[calc(100vh-80px)]` |
+| Nav height | `h-16 md:h-20` (64px / 80px) |
 
 ---
 
@@ -128,12 +138,11 @@ Follows Tailwind defaults (4px base unit). Preferred step values:
 ```ts
 borderRadius: {
   'none': '0',
-  'sm':   '4px',
-  DEFAULT:'8px',
-  'md':   '12px',
-  'lg':   '16px',
-  'xl':   '24px',
-  'full': '9999px',   // pill buttons, badges
+  DEFAULT: '0.5rem',   // 8px — inputs, small elements
+  'lg':   '0.625rem',  // 10px — cards default (--radius)
+  'xl':   '0.75rem',   // 12px — booking widget mobile
+  '2xl':  '1rem',      // 16px — booking widget desktop, large cards
+  'full': '9999px',    // pill buttons, badges, step indicators
 }
 ```
 
@@ -141,128 +150,130 @@ borderRadius: {
 
 ## 5. Shadows
 
-No heavy shadows. Maximum allowed: `shadow-sm`.
-
 ```ts
 boxShadow: {
   none:  'none',
-  sm:    '0 1px 4px rgba(26,26,26,0.06)',
-  card:  '0 2px 12px rgba(26,26,26,0.07)',
-  float: '0 8px 32px rgba(26,26,26,0.10)',  // search widget, dropdowns
+  sm:    '0 1px 4px rgba(0,0,0,0.06)',
+  card:  '0 2px 12px rgba(0,0,0,0.06)',
+  float: '0 8px 32px rgba(0,0,0,0.06)',  // booking widget, dropdowns
 }
 ```
 
 ---
 
-## 6. Layout
+## 6. Component Specifications
 
-| Token | Value |
-|-------|-------|
-| Max content width | `max-w-7xl` (1280px) |
-| Page gutter — mobile | `px-5` (20px) |
-| Page gutter — tablet | `md:px-10` (40px) |
-| Page gutter — desktop | `lg:px-20` (80px) |
-| Section padding Y | `py-16 md:py-24` |
-| Hero min-height | `min-h-[85vh]` |
-| Nav height | `h-16` (64px) |
+### Navbar
+```
+bg-white/95 backdrop-blur-sm border-b border-[#E5E7EB]
+fixed top-0 left-0 right-0 z-50
+h-16 md:h-20
+```
+- **Logo**: `text-[22px] md:text-[26px]` weight 300 letterSpacing -0.03em
+  - "Anex" in `#1A1A1A`, "Car" in `#2B4C3F`
+- **Nav links**: `text-[14px]` weight 300 letterSpacing -0.03em, `hover:text-[#2B4C3F]`
+- **Sign In button**: `bg-[#1A1A1A] text-white rounded-full px-5 py-2 hover:bg-[#2B4C3F]` text-[13px] weight 400
+
+### Button — Primary (filled pill)
+```
+bg-[#1A1A1A] text-white rounded-full
+px-5 py-2 (nav) / px-6 py-3 (standard) / px-8 py-4 (large)
+text-[13px] (nav) / text-[14px]–text-[15px] (standard)
+font-weight: 400
+letterSpacing: -0.03em
+hover:bg-[#2B4C3F] transition-colors duration-200
+```
+
+### Button — Green accent (CTA)
+```
+bg-[#2B4C3F] text-white rounded-full
+px-6 py-3 text-[15px]
+font-weight: 400 letterSpacing: -0.03em
+hover:bg-[#4B6B5E] transition-colors duration-200
+```
+
+### Input — Bordered (default)
+```
+w-full border border-[#E5E7EB] rounded-lg
+px-4 py-3 md:py-4
+bg-white text-[14px] md:text-[15px]
+font-weight: 300 letterSpacing: -0.03em
+placeholder:text-[#6B7280]
+focus:outline-none focus:border-[#1A1A1A] transition-colors
+```
+
+### Input Label
+```
+block text-[11px] md:text-[13px] mb-2 md:mb-3
+font-weight: 400 letterSpacing: -0.03em
+UPPERCASE
+```
+
+### Card
+```
+bg-white rounded-xl border border-[#E5E7EB]
+shadow-none hover:shadow-[0_2px_12px_rgba(0,0,0,0.06)]
+transition-shadow duration-300 overflow-hidden
+```
+
+### Booking Widget
+```
+bg-white rounded-xl md:rounded-2xl
+border border-[#E5E7EB]
+shadow-[0_8px_32px_rgba(0,0,0,0.06)]
+p-4 sm:p-6 md:p-8
+max-w-[1100px] mx-auto
+```
+
+### Step Indicator (checkout)
+```
+w-8 h-8 rounded-full flex items-center justify-center
+Active:   bg-[#2B4C3F] text-white
+Inactive: bg-white border border-black/10 text-[#6B7280]
+```
+
+### Status Badge
+```
+Confirmed: text-[#2B4C3F]
+Pending:   text-[#D97706]
+Cancelled: text-[#DC2626]
+```
+
+### Footer
+```
+bg-[#1A1A1A] text-white
+py-10 md:py-14 lg:py-16
+```
+- Logo: weight 300 "Anex" white + "Car" `#8BA99C`
+- Body text: `text-white/60` weight 300
+- Section headers: `text-white/40` weight 400 tracking `0.05em` UPPERCASE
+- Bottom border: `border-white/10`
+- Copyright: `text-white/30`
+
+### Divider
+```
+border-0 border-t border-[#E5E7EB]
+```
 
 ---
 
 ## 7. Motion / Transitions
 
 ```ts
-transitionDuration: { DEFAULT: '200ms', slow: '400ms' }
-transitionTimingFunction: { DEFAULT: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+// Used via framer-motion (motion/react)
+initial={{ opacity: 0, y: 30 }}
+animate={{ opacity: 1, y: 0 }}
+transition={{ duration: 0.8, ease: "easeOut" }}
+
+// Secondary elements
+transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
 ```
 
-Use sparingly. All interactive state changes: `transition-all duration-200`.
-
----
-
-## 8. Component Specifications
-
-### Navbar
-```
-bg-anex-white border-b border-anex-border h-16
-sticky top-0 z-50
-```
-- **Logo**: `text-label tracking-[0.15em] uppercase text-anex-charcoal`
-- **Nav links**: `text-body text-anex-muted hover:text-anex-charcoal transition-colors`
-- **Active link**: `text-anex-charcoal border-b border-anex-charcoal pb-px`
-- **CTA button**: See "Button — Primary" below
-
-### Button — Primary (filled pill)
-```
-bg-anex-charcoal text-anex-white
-rounded-full px-8 py-3
-text-label tracking-widest uppercase
-hover:bg-anex-muted transition-colors duration-200
-focus-visible:ring-2 focus-visible:ring-anex-gold focus-visible:ring-offset-2
-disabled:opacity-40 disabled:cursor-not-allowed
-```
-
-### Button — Ghost (outline pill)
-```
-border border-anex-charcoal text-anex-charcoal
-rounded-full px-8 py-3
-text-label tracking-widest uppercase
-hover:bg-anex-charcoal hover:text-anex-white transition-all duration-200
-```
-
-### Button — Gold accent
-```
-bg-anex-gold text-anex-white
-rounded-full px-8 py-3
-text-label tracking-widest uppercase
-hover:bg-anex-gold-dark transition-colors duration-200
-```
-
-### Input — Underline (default)
-```
-border-0 border-b border-anex-border rounded-none bg-transparent
-py-3 text-body text-anex-charcoal placeholder:text-anex-subtle
-focus:outline-none focus:border-anex-charcoal focus:ring-0
-transition-colors duration-200
-```
-
-### Card
-```
-bg-anex-white border border-anex-border rounded-2xl shadow-none
-hover:shadow-card transition-shadow duration-300
-overflow-hidden
-```
-
-### Badge / Pill tag
-```
-inline-flex items-center gap-1
-bg-anex-cream text-anex-muted
-rounded-full px-3 py-1
-text-caption uppercase tracking-widest
-```
-
-### Divider
-```
-border-0 border-t border-anex-border my-8
-```
-
-### Search Widget
-```
-bg-anex-white rounded-2xl shadow-float
-border border-anex-border
-p-6 md:p-8
-```
-Fields use the underline input style above. Submit uses Button — Gold accent.
-
-### Modal Overlay
-```
-fixed inset-0 bg-anex-overlay z-50
-flex items-center justify-center
-```
-Modal panel: `bg-anex-white rounded-2xl shadow-float p-8 max-w-lg w-full mx-4`
+Tailwind transitions: `transition-colors duration-200` on all interactive elements.
 
 ---
 
-## 9. Z-index Scale
+## 8. Z-index Scale
 
 | Layer | Value |
 |-------|-------|
@@ -276,12 +287,15 @@ Modal panel: `bg-anex-white rounded-2xl shadow-float p-8 max-w-lg w-full mx-4`
 
 ---
 
-## 10. Acceptance Criteria
+## 9. Acceptance Criteria
 
 - [ ] Zero use of default Tailwind blue/indigo/purple. All interactive elements use `anex-*` palette.
-- [ ] Every text node renders in Outfit. Fallback chain: `'Outfit', 'Inter', sans-serif`.
-- [ ] No `box-shadow` heavier than `shadow-card` outside modals/floats.
-- [ ] All monetary values displayed with 2 decimal places (stored as integer cents in DB).
-- [ ] All button variants use `rounded-full`. No square corners on interactive elements.
+- [ ] Every text node renders in Inter weight 300 or 400. Never 600+.
+- [ ] All headings and body text use `letterSpacing: '-0.03em'`.
+- [ ] No `box-shadow` heavier than `shadow-[0_8px_32px_rgba(0,0,0,0.06)]` outside booking widget.
+- [ ] All primary buttons: `bg-[#1A1A1A] rounded-full hover:bg-[#2B4C3F]`.
+- [ ] All accent buttons: `bg-[#2B4C3F] rounded-full hover:bg-[#4B6B5E]`.
 - [ ] Minimum touch target: 44×44px on mobile.
-- [ ] Focus rings use `anex-gold` (#C8A97E), never the browser default blue.
+- [ ] Focus rings use `#2B4C3F`, never the browser default blue.
+- [ ] Page background is `#F9FAFB`, not pure white.
+- [ ] Logo always renders as "Anex" charcoal + "Car" green (`#2B4C3F` in nav, `#8BA99C` in dark footer).
